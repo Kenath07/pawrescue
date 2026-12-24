@@ -95,8 +95,8 @@ The project has three apps in one repository:
 | **Admin Portal** | React 19, Vite 8, React Router 7, Axios, Lucide React, ESLint |
 | **Backend** | Node.js 20+, Express 5, Mongoose 9, JSON Web Tokens, bcryptjs, Multer, CORS, dotenv |
 | **Database** | MongoDB (Docker locally, MongoDB Atlas in production) |
-| **Payments** | PayHere (sandbox tested; ready for live credentials) |
-| **Deployment** | Railway (`backend/railway.json`), Vercel (`paw-rescue-admin/vercel.json`), Expo EAS (`pawrescue-app/eas.json`), MongoDB Atlas |
+| **Payments** | PayHere (sandbox tested; live configuration ready via `PAYHERE_IS_SANDBOX=false`) |
+| **Deployment** | Render (`render.yaml`), Vercel (`paw-rescue-admin/vercel.json`), Expo EAS (`pawrescue-app/eas.json`), MongoDB Atlas |
 
 ---
 
@@ -146,7 +146,8 @@ PawRescue/
 │   ├── models/                  # Mongoose schemas
 │   ├── routes/                  # API routes
 │   ├── tests/api.test.js        # Backend test suite (node:test)
-│   ├── railway.json             # Railway deployment config
+│   ├── railway.json             # Railway deployment config (alternative host)
+│   ├── .env.production.example  # Production env template
 │   └── server.js                # Express app + server
 ├── paw-rescue-admin/            # React + Vite admin portal
 │   ├── src/pages/               # Dashboard, Campaigns, Users, Login, ...
@@ -161,6 +162,7 @@ PawRescue/
 │   ├── eas.json                 # EAS build profiles
 │   └── .env.production.example
 ├── docs/                        # Demo video, GIF and screenshots
+├── render.yaml                  # Render Blueprint for the backend API
 ├── DEPLOYMENT.md                # Step-by-step deployment guide
 └── README.md
 ```
@@ -306,10 +308,13 @@ All checks below were run locally on the final code:
 
 Backend tests use a temporary `pawrescue_test` database and drop it after the run (MongoDB must be running).
 
+**Live deployment:**
+- Admin portal on Vercel: **https://paw-rescue-admin.vercel.app** (HTTP 200, SPA routes and API URL verified)
+- Backend API on Render: apply the Blueprint (`render.yaml`) — the full steps are in [DEPLOYMENT.md](./DEPLOYMENT.md)
+
 **Not yet verified:**
-- Live deployment on Railway / Vercel / MongoDB Atlas (config and guide are ready — see [DEPLOYMENT.md](./DEPLOYMENT.md))
 - Mobile app on a physical phone or emulator
-- PayHere with real money (sandbox only)
+- PayHere with real money (sandbox only; live keys must be added on Render)
 
 ---
 
@@ -317,20 +322,25 @@ Backend tests use a temporary `pawrescue_test` database and drop it after the ru
 
 The project is **deployment-ready**. Full instructions are in **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 
-| Part | Host | Config file / setting |
-| --- | --- | --- |
-| Database | MongoDB Atlas | `MONGODB_URI` |
-| Backend API | Railway (or Render) | `backend/railway.json`, health check `/api/health` |
-| Admin Portal | Vercel | `paw-rescue-admin/vercel.json` (SPA rewrites), `VITE_API_BASE_URL` |
-| Mobile App | Expo EAS Build | `pawrescue-app/eas.json`, `.env.production` |
+| Part | Host | Live URL | Config file / setting |
+| --- | --- | --- | --- |
+| Database | MongoDB Atlas | — | `MONGODB_URI` |
+| Backend API | Render | `https://pawrescue-api-kenath07.onrender.com` | `render.yaml` Blueprint, health check `/api/health` |
+| Admin Portal | Vercel | **https://paw-rescue-admin.vercel.app** | `paw-rescue-admin/vercel.json`, `VITE_API_BASE_URL` |
+| Mobile App | Expo EAS Build | — | `pawrescue-app/eas.json`, `.env.production` |
+
+One-click Render Blueprint: https://render.com/deploy?repo=https://github.com/Kenath07/pawrescue
 
 Production checklist:
-- [ ] `https://YOUR-BACKEND/api/health` returns `status: ok` and `database: connected`
+- [x] Admin portal is live on Vercel
+- [x] Admin build uses `https://pawrescue-api-kenath07.onrender.com/api`
+- [ ] Apply the Render Blueprint and set `MONGODB_URI` + PayHere keys
+- [ ] `https://pawrescue-api-kenath07.onrender.com/api/health` returns `status: ok` and `database: connected`
 - [ ] `POST /api/categories/initialize` was run on the production database
-- [ ] Admin portal loads on Vercel and login works
-- [ ] `CORS_ORIGINS` contains the admin URL
-- [ ] PayHere sandbox payment works on the deployed backend
-- [ ] Mobile build points to `https://YOUR-BACKEND/api` and works on a real phone
+- [ ] Admin portal login works against the Render API
+- [ ] `CORS_ORIGINS` contains the admin URL (the Blueprint sets it)
+- [ ] PayHere live keys set on Render with `PAYHERE_IS_SANDBOX=false` and backend domain added in PayHere
+- [ ] Mobile build points to `https://pawrescue-api-kenath07.onrender.com/api` and works on a real phone
 - [ ] Replace or remove demo accounts before going live
 
 ---
@@ -359,7 +369,7 @@ Security notes:
 ## 📌 Important Notes
 
 - The mobile app targets **Android and iOS**. Web export is not supported because `react-native-maps` has no web implementation.
-- Never commit `.env` files; production secrets belong in Railway / Vercel / EAS environment settings.
+- Never commit `.env` files; production secrets belong in Render / Vercel / EAS environment settings.
 - PayHere sandbox payments use test cards only. Do not use real card details in sandbox.
 - The demo video shows screens from the real running admin portal and the PayHere sandbox checkout with local demo data. The sandbox card payment flow was verified separately end to end.
 
