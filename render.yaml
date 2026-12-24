@@ -1,0 +1,44 @@
+# Render Blueprint for the PawRescue backend API.
+# In Render: New -> Blueprint -> connect the GitHub repo Kenath07/pawrescue.
+# Render reads this file and creates the web service.
+# Database is MongoDB Atlas (set MONGODB_URI when Render asks for it).
+
+services:
+  - type: web
+    name: pawrescue-api-kenath07
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: PUBLIC_URL
+        value: https://pawrescue-api-kenath07.onrender.com
+      - key: CORS_ORIGINS
+        value: https://paw-rescue-admin.vercel.app,https://paw-rescue-admin-kenathkenady-3553s-projects.vercel.app,https://paw-rescue-admin-git-main-kenathkenady-3553s-projects.vercel.app
+      # PayHere live (production) settings.
+      # Enter live values from https://www.payhere.lk dashboard when prompted.
+      # For sandbox testing, set PAYHERE_IS_SANDBOX to true and use sandbox keys.
+      - key: PAYHERE_IS_SANDBOX
+        value: "false"
+      - key: PAYHERE_MERCHANT_ID
+        sync: false
+      - key: PAYHERE_MERCHANT_SECRET
+        sync: false
+      - key: PAYHERE_APP_ID
+        sync: false
+      - key: PAYHERE_APP_SECRET
+        sync: false
