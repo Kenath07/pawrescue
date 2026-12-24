@@ -310,11 +310,12 @@ Backend tests use a temporary `pawrescue_test` database and drop it after the ru
 
 **Live deployment:**
 - Admin portal on Vercel: **https://paw-rescue-admin.vercel.app** (HTTP 200, SPA routes and API URL verified)
-- Backend API on Render: apply the Blueprint (`render.yaml`) — the full steps are in [DEPLOYMENT.md](./DEPLOYMENT.md)
+- Backend API on Render: **https://pawrescue-api-kenath07.onrender.com** — health returns `status: ok`, `database: connected`; CORS verified; 10 categories initialized
 
 **Not yet verified:**
+- Admin login on the live API (create the admin account with `ADMIN_SECRET` from Render → Environment)
 - Mobile app on a physical phone or emulator
-- PayHere with real money (sandbox only; live keys must be added on Render)
+- PayHere with real money (live keys must be added on Render; sandbox only so far)
 
 ---
 
@@ -334,11 +335,11 @@ One-click Render Blueprint: https://render.com/deploy?repo=https://github.com/Ke
 Production checklist:
 - [x] Admin portal is live on Vercel
 - [x] Admin build uses `https://pawrescue-api-kenath07.onrender.com/api`
-- [ ] Apply the Render Blueprint and set `MONGODB_URI` + PayHere keys
-- [ ] `https://pawrescue-api-kenath07.onrender.com/api/health` returns `status: ok` and `database: connected`
-- [ ] `POST /api/categories/initialize` was run on the production database
+- [x] Render Blueprint applied — backend API is live
+- [x] `https://pawrescue-api-kenath07.onrender.com/api/health` returns `status: ok` and `database: connected`
+- [x] `POST /api/categories/initialize` was run on the production database
+- [x] `CORS_ORIGINS` contains the admin URL (verified)
 - [ ] Admin portal login works against the Render API
-- [ ] `CORS_ORIGINS` contains the admin URL (the Blueprint sets it)
 - [ ] PayHere live keys set on Render with `PAYHERE_IS_SANDBOX=false` and backend domain added in PayHere
 - [ ] Mobile build points to `https://pawrescue-api-kenath07.onrender.com/api` and works on a real phone
 - [ ] Replace or remove demo accounts before going live

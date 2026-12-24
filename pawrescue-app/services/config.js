@@ -1,7 +1,7 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-const productionUrl = "https://pawrescue-my-dev-production.up.railway.app/api";
+const productionUrl = "https://pawrescue-api-kenath07.onrender.com/api";
 
 const resolveDevHost = () => {
 	const hostUri =

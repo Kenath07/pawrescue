@@ -119,7 +119,7 @@ Notes:
 
 ## 3. Deploy the admin portal (Vercel)
 
-**Live now:** https://paw-rescue-admin.vercel.app
+**Live now:** https://paw-rescue-admin.vercel.app (API: https://pawrescue-api-kenath07.onrender.com)
 
 Already configured on Vercel:
 - Project `paw-rescue-admin`, root directory `paw-rescue-admin`, framework Vite
@@ -151,8 +151,8 @@ To set it up again from scratch:
 The backend builds its PayHere checkout, return, cancel, and notify URLs from `PUBLIC_URL`.
 
 1. Log in to PayHere (sandbox: https://sandbox.payhere.lk, live: https://www.payhere.lk).
-2. **Integrations → Add Domain/App → Domain** and add your backend hostname, for example:
-   `pawrescue-api.up.railway.app` (no `https://`, no port).
+2. **Integrations → Add Domain/App → Domain** and add your backend hostname:
+   `pawrescue-api-kenath07.onrender.com` (no `https://`, no port).
 3. Copy the **Merchant Secret** for that domain into `PAYHERE_MERCHANT_SECRET` on the backend, and set `PAYHERE_MERCHANT_ID`.
 4. Create an API key under **Settings → API Keys** (sandbox: Allowed Domains `*`; live: your server IP whitelisted by PayHere), enable **Payment Retrieval API**, and set `PAYHERE_APP_ID` and `PAYHERE_APP_SECRET`.
 5. Set `PUBLIC_URL=https://YOUR-BACKEND` so PayHere sends the server-to-server notify callback to:
@@ -210,10 +210,10 @@ eas build -p ios --profile production      # needs an Apple Developer account
 ## 6. Final checklist
 
 - [x] Admin portal deployed on Vercel: https://paw-rescue-admin.vercel.app (HTTP 200, SPA routes work)
-- [ ] Render Blueprint applied and `https://pawrescue-api-kenath07.onrender.com/api/health` returns `status: ok` and `database: connected`
-- [ ] `POST /api/categories/initialize` was run on the production database
-- [ ] Admin portal login works against the Render API, and Users/Campaigns pages load
-- [ ] `CORS_ORIGINS` contains the admin URL (Blueprint sets it)
+- [x] Render Blueprint applied and `https://pawrescue-api-kenath07.onrender.com/api/health` returns `status: ok` and `database: connected`
+- [x] `POST /api/categories/initialize` was run on the production database (10 categories)
+- [x] `CORS_ORIGINS` returns the admin URL in `Access-Control-Allow-Origin`
+- [ ] Admin portal login works against the Render API, and Users/Campaigns pages load (create the admin account with `ADMIN_SECRET` from Render → Environment)
 - [ ] PayHere live keys set on Render (`PAYHERE_IS_SANDBOX=false`) and backend domain added in PayHere
 - [ ] One small live payment succeeds and the campaign amount increases
 - [ ] Production env variables are set only in hosting dashboards (no secrets committed)
