@@ -37,6 +37,32 @@
 
 ---
 
+## 🌐 Live Website
+
+**Admin Portal (live):** [https://paw-rescue-admin.vercel.app](https://paw-rescue-admin.vercel.app)
+
+| Page | Link | Access |
+| --- | --- | --- |
+| Login | [paw-rescue-admin.vercel.app/login](https://paw-rescue-admin.vercel.app/login) | Public |
+| Dashboard | [paw-rescue-admin.vercel.app](https://paw-rescue-admin.vercel.app/) | Admin login |
+| Campaigns | [paw-rescue-admin.vercel.app/campaigns](https://paw-rescue-admin.vercel.app/campaigns) | Admin login |
+| Verification | [paw-rescue-admin.vercel.app/verifications](https://paw-rescue-admin.vercel.app/verifications) | Admin login |
+| Users | [paw-rescue-admin.vercel.app/users](https://paw-rescue-admin.vercel.app/users) | Admin login |
+| Campaign details | `https://paw-rescue-admin.vercel.app/campaign/<id>` | Admin login |
+
+**Backend API (live):** [https://pawrescue-api-kenath07.onrender.com](https://pawrescue-api-kenath07.onrender.com)
+
+| Endpoint | Link |
+| --- | --- |
+| Health check | [pawrescue-api-kenath07.onrender.com/api/health](https://pawrescue-api-kenath07.onrender.com/api/health) |
+| Base API URL | `https://pawrescue-api-kenath07.onrender.com/api` |
+
+**Mobile App:** Android APK build — [Expo build page](https://expo.dev/accounts/kenath/projects/pawrescue-app/builds/6110f9ee-227d-413c-b6e9-350f80803299)
+
+> Create the admin account from the Login page (**Need an admin account? Register**) with the `ADMIN_SECRET` from Render → service → Environment. Render free plan sleeps after idle, so the first request can take about 50 seconds.
+
+---
+
 ## 📖 Overview
 
 **PawRescue** connects pet lovers, shelters, rescuers and donors in one platform. Users can browse and save pets, request adoptions, book appointments, report rescue cases, find nearby shelters, and donate to verified campaigns. Admins review campaigns and verification documents, approve or reject them, and manage users.
@@ -331,7 +357,7 @@ The project is **deployment-ready**. Full instructions are in **[DEPLOYMENT.md](
 | Database | MongoDB Atlas | — | `MONGODB_URI` |
 | Backend API | Render | `https://pawrescue-api-kenath07.onrender.com` | `render.yaml` Blueprint, health check `/api/health` |
 | Admin Portal | Vercel | **https://paw-rescue-admin.vercel.app** | `paw-rescue-admin/vercel.json`, `VITE_API_BASE_URL` |
-| Mobile App | Expo EAS Build | — | `pawrescue-app/eas.json`, `app.json`, `app.config.js` |
+| Mobile App | Expo EAS Build | APK build: [expo.dev build page](https://expo.dev/accounts/kenath/projects/pawrescue-app/builds/6110f9ee-227d-413c-b6e9-350f80803299) | `pawrescue-app/eas.json`, `app.json`, `app.config.js` |
 
 One-click Render Blueprint: https://render.com/deploy?repo=https://github.com/Kenath07/pawrescue
 
