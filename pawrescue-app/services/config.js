@@ -24,11 +24,17 @@ const localFallback = Platform.select({
 });
 
 const localDevelopmentUrl = resolveDevHost() || localFallback;
-const useLocalApi = process.env.EXPO_PUBLIC_USE_LOCAL_API === "true";
+const isDevBuild =
+	typeof __DEV__ !== "undefined" ? __DEV__ : process.env.NODE_ENV !== "production";
+// Local API is only allowed in development. Release builds always use the
+// deployed API, even if EXPO_PUBLIC_USE_LOCAL_API is left on in a local .env.
+const useLocalApi =
+	isDevBuild && process.env.EXPO_PUBLIC_USE_LOCAL_API === "true";
 
-export const API_BASE_URL =
+export const API_BASE_URL = (
 	process.env.EXPO_PUBLIC_API_URL ||
-	(useLocalApi ? localDevelopmentUrl : productionUrl);
+	(useLocalApi ? localDevelopmentUrl : productionUrl)
+).replace(/\/+$/, "");
 export const PAYHERE_NOTIFY_URL = `${API_BASE_URL}/payments/notify`;
 export const GOOGLE_MAPS_API_KEY =
 	process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY || "";

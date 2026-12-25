@@ -11,10 +11,18 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://pawrescue-api-kenath07.onrender.com/api",
+        "EXPO_PUBLIC_USE_LOCAL_API": "false"
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://pawrescue-api-kenath07.onrender.com/api",
+        "EXPO_PUBLIC_USE_LOCAL_API": "false"
+      }
     }
   },
   "submit": {

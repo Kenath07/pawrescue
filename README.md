@@ -230,11 +230,14 @@ VITE_API_BASE_URL=http://localhost:3001/api
 **`pawrescue-app/.env`** (see [`.env.example`](./pawrescue-app/.env.example) and [`.env.production.example`](./pawrescue-app/.env.production.example))
 
 ```env
-EXPO_PUBLIC_USE_LOCAL_API=true
-EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+# true = local backend (development only), false = live Render backend
+EXPO_PUBLIC_USE_LOCAL_API=false
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_key
 # Optional on a real phone: use your computer's LAN IP
 # EXPO_PUBLIC_API_URL=http://192.168.1.10:3001/api
 ```
+
+Release builds ignore `EXPO_PUBLIC_USE_LOCAL_API`. `pawrescue-app/eas.json` sets `EXPO_PUBLIC_API_URL=https://pawrescue-api-kenath07.onrender.com/api` for preview and production builds. Add `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` as an EAS environment variable before building. Mobile setup details: [`pawrescue-app/README.md`](./pawrescue-app/README.md).
 
 ### 4. Run the apps
 
@@ -328,7 +331,7 @@ The project is **deployment-ready**. Full instructions are in **[DEPLOYMENT.md](
 | Database | MongoDB Atlas | — | `MONGODB_URI` |
 | Backend API | Render | `https://pawrescue-api-kenath07.onrender.com` | `render.yaml` Blueprint, health check `/api/health` |
 | Admin Portal | Vercel | **https://paw-rescue-admin.vercel.app** | `paw-rescue-admin/vercel.json`, `VITE_API_BASE_URL` |
-| Mobile App | Expo EAS Build | — | `pawrescue-app/eas.json`, `.env.production` |
+| Mobile App | Expo EAS Build | — | `pawrescue-app/eas.json`, `app.json`, `app.config.js` |
 
 One-click Render Blueprint: https://render.com/deploy?repo=https://github.com/Kenath07/pawrescue
 

@@ -179,14 +179,18 @@ The backend builds its PayHere checkout, return, cancel, and notify URLs from `P
 
 ### Point the app to the deployed backend
 
-Create `pawrescue-app/.env.production` from `.env.production.example`:
+The app is already configured for the Render backend:
+- `eas.json` sets `EXPO_PUBLIC_API_URL=https://pawrescue-api-kenath07.onrender.com/api` and `EXPO_PUBLIC_USE_LOCAL_API=false` for `preview` and `production`.
+- `services/config.js` defaults to the Render API and ignores `EXPO_PUBLIC_USE_LOCAL_API` in release builds.
+- `app.config.js` injects `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` into the native iOS/Android config.
 
-```
-EXPO_PUBLIC_API_URL=https://YOUR-BACKEND/api
-EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
-```
+Add the Maps key to EAS (it is not stored in the repo):
 
-Do not set `EXPO_PUBLIC_USE_LOCAL_API=true` in production.
+```bash
+cd pawrescue-app
+npx eas-cli env:create --name EXPO_PUBLIC_GOOGLE_MAPS_API_KEY --value YOUR_KEY --environment production --visibility sensitive
+npx eas-cli env:create --name EXPO_PUBLIC_GOOGLE_MAPS_API_KEY --value YOUR_KEY --environment preview --visibility sensitive
+```
 
 ### Build with EAS
 
@@ -194,15 +198,16 @@ Do not set `EXPO_PUBLIC_USE_LOCAL_API=true` in production.
 cd pawrescue-app
 npm install -g eas-cli
 eas login
-eas build:configure      # links the project and writes extra.eas.projectId
+eas init                 # links the project and writes extra.eas.projectId
 eas build -p android --profile preview     # installable APK for testing
 eas build -p android --profile production  # AAB for Google Play
 eas build -p ios --profile production      # needs an Apple Developer account
 ```
 
 - App IDs in `app.json`: `com.pawrescue.app`.
+- Icons: `assets/images/icon.png` (1024×1024) and `assets/images/adaptive-icon.png` (Android safe-zone foreground).
 - `eas.json` has `development`, `preview`, and `production` profiles.
-- If EAS asks for environment variables, add `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` as build secrets.
+- App configuration details are in `pawrescue-app/README.md`.
 - Test the installed APK before publishing to the Play Store.
 
 ---
@@ -217,5 +222,5 @@ eas build -p ios --profile production      # needs an Apple Developer account
 - [ ] PayHere live keys set on Render (`PAYHERE_IS_SANDBOX=false`) and backend domain added in PayHere
 - [ ] One small live payment succeeds and the campaign amount increases
 - [ ] Production env variables are set only in hosting dashboards (no secrets committed)
-- [ ] Mobile app build points to `https://pawrescue-api-kenath07.onrender.com/api` and works on a real phone (`pawrescue-app/.env.production`)
+- [ ] Mobile app: `eas init` and `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` added to EAS; preview APK uses `https://pawrescue-api-kenath07.onrender.com/api` and works on a real phone
 - [ ] Change/remove demo accounts before going live

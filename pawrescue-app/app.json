@@ -4,7 +4,7 @@
     "slug": "pawrescue-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/splash_image1.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "pawrescueapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -15,16 +15,15 @@
     "android": {
       "package": "com.pawrescue.app",
       "adaptiveIcon": {
-        "backgroundColor": "#FFF5E6",
-        "foregroundImage": "./assets/images/splash_image1.png",
-        "backgroundImage": "./assets/images/splash_image1.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/splash_image1.png"
+      "favicon": "./assets/images/icon.png"
     },
     "plugins": [
       "expo-router",
